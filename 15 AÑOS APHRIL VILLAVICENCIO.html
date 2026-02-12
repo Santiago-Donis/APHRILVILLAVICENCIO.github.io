@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Años Aphril Villavicencio</title>
+    <style>
+        /* Ocean Color Palette */
+        :root {
+            --deep-ocean-blue: #002b4d; /* Dark Blue Background */
+            --ocean-blue: #005b96;      /* Medium Blue Accents */
+            --aqua-teal: #00a8cc;       /* Bright Aqua Highlights */
+            --seafoam-light: #b3e0e6;   /* Very Light Aqua for backgrounds */
+            --white: #ffffff;
+            --sand-accent: #e6c7b3;     /* Subtle Sand/Coral Color */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--seafoam-light); /* Light Aqua Background */
+            background-image: linear-gradient(to bottom right, var(--seafoam-light), #e0f7fa); /* Subtle gradient */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--deep-ocean-blue); /* Default text color */
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 91, 150, 0.2); /* Blue shadow */
+            border-top: 5px solid var(--ocean-blue); /* Ocean blue accent top border */
+        }
+        h1 {
+            text-align: center;
+            color: var(--ocean-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        p.subtitle {
+            text-align: center;
+            color: var(--deep-ocean-blue);
+            margin-bottom: 30px;
+            font-weight: bold; 
+        }
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #b3d7e6; /* Light blue border */
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box; 
+            background-color: #f0faff; /* Very light blue background for input */
+            color: var(--deep-ocean-blue);
+        }
+        .search-box::placeholder {
+            color: #8dbad6; /* Lighter blue placeholder */
+        }
+        .search-box:focus {
+            border-color: var(--aqua-teal); /* Aqua highlight on focus */
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 168, 204, 0.3); /* Aqua glow */
+        }
+        .result-card {
+            background: #fff;
+            border: 1px solid #d0e8f2; /* Light blue border */
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: none; 
+            animation: fadeIn 0.3s ease-in-out;
+            border-left: 4px solid var(--aqua-teal); /* Aqua accent on left */
+        }
+        .result-card.visible {
+            display: block;
+        }
+        .family-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            margin-bottom: 5px;
+        }
+        .table-name {
+            display: inline-block;
+            background-color: var(--ocean-blue);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        .members-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .members-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #e0f2f7; /* Very light blue separator */
+            color: var(--deep-ocean-blue);
+        }
+        .members-list li:last-child {
+            border-bottom: none;
+        }
+        .highlight {
+            background-color: #d9f2f7; /* Light aqua highlight background */
+            font-weight: bold;
+            color: var(--ocean-blue);
+            padding: 2px 4px; /* Add some padding for better look */
+            border-radius: 4px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-results {
+            text-align: center;
+            color: var(--ocean-blue);
+            margin-top: 20px;
+            display: none;
+            font-style: italic;
+        }
+        /* Decorative element (optional Wave SVG at bottom of container) */
+        .container::after {
+            content: '';
+            display: block;
+            height: 10px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--aqua-teal),
+                var(--aqua-teal) 5px,
+                var(--white) 5px,
+                var(--white) 10px
+            );
+            opacity: 0.2;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>15 AÑOS APHRIL VILLAVICENCIO</h1>
+    <p class="subtitle">ESCRIBE TU NOMBRE O APELLIDO - ENCUENTRA LOS INVITADOS Y TU MESA</p>
+    
+    <input type="text" id="searchInput" class="search-box" placeholder="Escribe aquí...">
+    
+    <div id="resultsContainer"></div>
+    <p id="noResults" class="no-results">No se encontraron resultados. Intenta con otro nombre o solo el apellido.</p>
+</div>
+
+<script>
+    // DATA LOADED FROM EXCEL
+    const invitations = [{"familia": "AMAIRANY RAMIREZ", "mesa": "ALGAS MARINAS", "integrantes": ["AMAIRANY RAMÍREZ", "RAUL"]}, {"familia": "BLANCA GUERRA Y FAMILIA", "mesa": "AGUAS MARINAS", "integrantes": ["BLANCA GUERRA", "MARIO", "CHECHE"]}, {"familia": "BONY SISON Y FAMILIA", "mesa": "ARENA MISTERIOSA", "integrantes": ["BONY SISON", "ISMELDA", "HIJO 1", "HIJO 2", "HIJO 3", "NIÑO 1", "NIÑO 2", "NIÑO 3"]}, {"familia": "CRISTIAN Y HELLEN DE LEON", "mesa": "TIBURON GUARDIAN", "integrantes": ["CRISTIAN DE LEON", "HELLEN"]}, {"familia": "CRISTINA VILLAVICENCIO", "mesa": "PRINCIPE CANGREJO", "integrantes": ["CRISTINA VILLAVICENCIO"]}, {"familia": "EVELIN VILLAVICENCIO", "mesa": "CARACOLES MAGICOS", "integrantes": ["EVELYN VILLAVICENCIO", "NIÑO 1"]}, {"familia": "EVELYN AZMITIA", "mesa": "ALGAS MARINAS", "integrantes": ["EVELYN AZMITIA"]}, {"familia": "FAM. ACEVEDEO DE LEON", "mesa": "TIBURON GUARDIAN", "integrantes": ["CESAR DE LEON", "CELESTE", "ANDRES", "DANIELA", "NIÑO 1"]}, {"familia": "FAM. ACEVEDO MIGUEL", "mesa": "TIBURON GUARDIAN", "integrantes": ["GUSTAVO ACEVEDO", "ISIS", "RUBI", "ANDERSON", "GALILEA", "NIÑO 1"]}, {"familia": "FAM. AGUIRRE CHACON", "mesa": "CARACOLES MAGICOS", "integrantes": ["JULIO AGUIRRE", "KARLA", "DERECK", "SOFIA", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. AJURIA PAIZ", "mesa": "REINO DE LAS PERLAS", "integrantes": ["CLAUDIA AJURIA", "SUE MAI", "LUCA", "NIÑO 1"]}, {"familia": "FAM. BECKER MENDEZ", "mesa": "ARRECIFES DE CRISTAL", "integrantes": ["LILY MENDEZ", "EDWIN", "JUAN MENDEZ", "ACOMPAÑANTE"]}, {"familia": "FAM. CANALES HURTADO", "mesa": "CABALLITOS DE MAR", "integrantes": ["GRISELY HURTADO", "SR. HURTADO"]}, {"familia": "FAM. CARRANZA", "mesa": "GAVIOTAS DE MAR", "integrantes": ["JORDAN CARRANZA", "JORGE", "MARIA"]}, {"familia": "FAM. CASTAÑEDA ARBIZU", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["SOFIA", "NIÑA 1"]}, {"familia": "FAM. CERNA VILLAVICENCIO", "mesa": "ESTRELLAS DE MAR", "integrantes": ["KARIN VILLAVICENCIO", "JUNIOR", "STEFANNY", "EDUARDO"]}, {"familia": "FAM. ESTRADA HERNANDEZ", "mesa": "TORTUGAS MARINAS", "integrantes": ["LUIS ESTRADA", "ERICKA", "SEBASTIAN", "ADELA", "NIÑO1"]}, {"familia": "FAM. ESTRADA RUANO", "mesa": "BOSQUE MARINO", "integrantes": ["ZOILA ESTRADA"]}, {"familia": "FAM. GUARDADO VILLAVICENCIO", "mesa": "ARRECIFES DE CRISTAL", "integrantes": ["ENIO VILLAVICENCIO", "MARTA", "ENIO ARIEL"]}, {"familia": "FAM. GUERRA DUARTE", "mesa": "BAHIA AMATIQUE", "integrantes": ["SAUL GUERRA", "ANDREA", "ESTEBAN"]}, {"familia": "FAM. GUERRA GUERRA", "mesa": "ALGAS MARINAS", "integrantes": ["SR.GUERRA", "GLADIS", "HIJO 1", "HIJO 2"]}, {"familia": "FAM. GUERRA LEMUS", "mesa": "CARACOLES MAGICOS", "integrantes": ["SR. LEMUS", "GISELA LEMUS"]}, {"familia": "FAM. HURTADO ACEVEDO", "mesa": "CABALLITOS DE MAR", "integrantes": ["ODELMER HURTADO", "MIRNA"]}, {"familia": "FAM. HURTADO HERRERA", "mesa": "CABALLITOS DE MAR", "integrantes": ["STEVEN HURTADO", "JOSSELIN", "ZURY", "NIÑO 1"]}, {"familia": "FAM. LEMUS BARROW", "mesa": "ARENA MISTERIOSA", "integrantes": ["RUBEN LEMUS", "DIANA", "HIJO 1", "HIJO 2", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. LEMUS GARZA", "mesa": "ARENA MISTERIOSA", "integrantes": ["BRANDON LEMUS", "DORIS"]}, {"familia": "FAM. LEMUS VILLAVICENCIO", "mesa": "PRINCIPE CANGREJO", "integrantes": ["DINORA LEMUS", "ANA DALILA"]}, {"familia": "FAM. LEVA REYES", "mesa": "TORTUGAS MARINAS", "integrantes": ["GERSON LEIVA", "YULEIDA", "ALEJANDR", "NIÑO 1"]}, {"familia": "FAM. MEDRANO TOBAR", "mesa": "ALMEJAS MARINAS", "integrantes": ["GIOVANNI MEDRANO", "PAOLA", "VALENTNA", "NOAH", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. MEJIA", "mesa": "OLAS DEL MAR", "integrantes": ["AZUCENA MEJÍA", "JORDANI", "ANDREA", "BLENDY", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. MONTENEGRO RODAS", "mesa": "BAHIA AMATIQUE", "integrantes": ["EMILIO MONTENEGRO", "MONICA", "EMILIO JOSE", "DIEGO"]}, {"familia": "FAM. MORALES SACTIC", "mesa": "OLAS DEL MAR", "integrantes": ["OSCAR MORALES", "JENNIFER", "PABLO", "YOVANA", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. NIETO", "mesa": "ALMEJAS MARINAS", "integrantes": ["GUILBERTH NIETO", "SELINA"]}, {"familia": "FAM. ORELLANA EWENS", "mesa": "ALMEJAS MARINAS", "integrantes": ["CESAR", "CARMEN EWENS", "SANTIAGO", "NIÑO1"]}, {"familia": "FAM. PEREZ MENENDEZ", "mesa": "BOSQUE MARINO", "integrantes": ["YASMIN PEREZ", "FABRIZIO", "MATEO", "BENJAMIN", "NIÑO 1", "NIÑO 2", "NIÑO 3"]}, {"familia": "FAM. PEREZ REYES", "mesa": "TORTUGAS MARINAS", "integrantes": ["CONSUELO PEREZ", "CORINA PEREZ", "DARCY PEREZ", "EMANUEL PEREZ", "EMMA PEREZ", "NIÑO 1"]}, {"familia": "FAM. PORTILLO LEMUS", "mesa": "DELFINES ENCANTADOS", "integrantes": ["CESAR PORTILLO", "ROSIBEL", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. RAMIREZ ORTIZ", "mesa": "REINO DE LAS PERLAS", "integrantes": ["GUSTAVO RAMIREZ", "CLAUDIA ORTIZ", "GUSTAVIDO", "GABRIEL", "NIÑO1"]}, {"familia": "FAM. REYES TIA JUANA", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["JUANA REYES", "PERSONA 1", "PERSONA 2"]}, {"familia": "FAM. REYES TIO MIGUEL", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["MIGUEL REYES", "PERSONA 1", "PERSONA 2"]}, {"familia": "FAM. RIMOLA VILLAVICENCIO", "mesa": "PRINCIPE CANGREJO", "integrantes": ["EDUARDO", "ANDREA LEMUS", "ANA CRISTINA", "NATALIA", "NIÑO 1"]}, {"familia": "FAM. RODAS  ZAPET", "mesa": "BAHIA AMATIQUE", "integrantes": ["DOUGLAS RODAS", "SANDRA", "PEDRO"]}, {"familia": "FAM. RODRIGUEZ", "mesa": "BAHIA AMATIQUE", "integrantes": ["GIOVANNI RODRÍGUEZ", "MISHELL", "MATEO", "NIÑO 1"]}, {"familia": "FAM. ROMERO VALDEZ", "mesa": "JARDIN DE CORALES", "integrantes": ["NIÑO 2", "MAYRA", "LUPITA"]}, {"familia": "FAM. ROMERO VILLEDA", "mesa": "JARDIN DE CORALES", "integrantes": ["JOSE ROMERO", "MARISSA", "J. ALBERTO", "ALBERTO", "MAYDE", "NIÑO 1", "NIÑO 1"]}, {"familia": "FAM. SALAS PINEDA", "mesa": "BOSQUE MARINO", "integrantes": ["ROBERTO SALAS", "NANCY", "ROBERTO", "DAVID", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM. SALAS REYES", "mesa": "BOSQUE MARINO", "integrantes": ["MARINA SALAS"]}, {"familia": "FAM. VENEGAS RAMIREZ", "mesa": "PRINCIPE CANGREJO", "integrantes": ["IVAN VENEGAS", "LIGIA", "IVAN", "NIÑO1"]}, {"familia": "FAM. VILLAVICENCIO GUERRA", "mesa": "ESTRELLAS DE MAR", "integrantes": ["OMAR VILLAVICENCIO", "OLGA"]}, {"familia": "FAM. VILLAVICENCIO HERNANDEZ", "mesa": "ESTRELLAS DE MAR", "integrantes": ["SAMUEL VILLAVICENCIO", "ADRIANA", "SAMUELITO", "DAVID", "ADRIAN"]}, {"familia": "FAM. VILLAVICENCIO MORALES", "mesa": "OLAS DEL MAR", "integrantes": ["KARLA MORALES", "LINDSAY"]}, {"familia": "FAM.AVILES", "mesa": "REINO DE LAS PERLAS", "integrantes": ["RENATO AVILES", "SAYRA", "HIJA 1", "HIJO 1", "NIÑO 1"]}, {"familia": "FAM.CASTILLO", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["RANDY CASTILLO", "SRA. CASTLLO", "HIJO 1"]}, {"familia": "FAM.GUERRA BARRIENTOS", "mesa": "AGUAS MARINAS", "integrantes": ["SR. GUERRA", "JENNY BARRIENTOS", "MIMA"]}, {"familia": "FAM.GUERRA COTTO", "mesa": "AGUAS MARINAS", "integrantes": ["ROBERTO GUERRA", "SRA. DE GUERRA", "HIJO 1", "HIJA 2", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM.HERNANDEZ VILLAFUERTE", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["EDDY HERNANDEZ", "ALMEYDA", "HIJO 1", "HIJO 2", "SINDY ARBIZU"]}, {"familia": "FAM.HERRERA", "mesa": "GAVIOTAS DE MAR", "integrantes": ["EDMUNDO HERRERA", "YARITZA", "SILVANIA", "ELSA", "ANGY", "NIÑO 1", "NIÑO 2", "NIÑO 3"]}, {"familia": "FAM.HURTADO CARDOZA", "mesa": "CABALLITOS DE MAR", "integrantes": ["EDGAR HURTADO", "MELISSA", "BRSLEY", "EMILIO", "NIÑO 1", "NIÑO2"]}, {"familia": "FAM.SALAS HERRERA", "mesa": "GAVIOTAS DE MAR", "integrantes": ["ANDREA HERRERA", "JORDY", "MIA", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAM.VALDEZ ARGUETA", "mesa": "JARDIN DE CORALES", "integrantes": ["MYNOR VALDEZ", "VERONICA", "NATHAN", "MYNOR", "NIÑO 1", "NIÑO 2"]}, {"familia": "FAMILIA VILLAVICENCIO MENDEZ", "mesa": "ARRECIFES DE CRISTAL", "integrantes": ["ERASMO VILLAVICENCIO", "J. PABLO", "DIANA"]}, {"familia": "IRAYDA VILLAVICENCIO E HIJAS", "mesa": "CARACOLES MAGICOS", "integrantes": ["IRAYDA VILLAVICENCIO", "MRACVICK", "TRIFANNY", "NIÑO 1", "NIÑO 2"]}, {"familia": "LESLY LEMUS Y FAMILIA", "mesa": "DELFINES ENCANTADOS", "integrantes": ["LESLIE LEMUS", "LEIRELY", "YORVER", "ELEA", "NIÑO 1"]}, {"familia": "LEYDY LEMUS", "mesa": "DELFINES ENCANTADOS", "integrantes": ["LEYDY LEMUS"]}, {"familia": "LUIS CRUZ", "mesa": "ALMEJAS MARINAS", "integrantes": ["LUISITO"]}, {"familia": "LUIS GUERRA Y FAMILIA", "mesa": "ALGAS MARINAS", "integrantes": ["LUIS GUERRA", "SRA. GUERRA", "HIJO 1", "NIÑO 1"]}, {"familia": "MADELINE LEMUS", "mesa": "DELFINES ENCANTADOS", "integrantes": ["MEDELINE LEMUS"]}, {"familia": "MAMA ROSA", "mesa": "ESTRELLAS DE MAR", "integrantes": ["ROSA GUERRA"]}, {"familia": "TIO HENRY SALAS", "mesa": "ESPEJOS DE SIRENAS", "integrantes": ["HENRY SALAS"]}];
+
+    const searchInput = document.getElementById('searchInput');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const noResultsMsg = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        resultsContainer.innerHTML = ''; 
+        let foundAny = false;
+
+        if (searchTerm.length < 2) {
+            noResultsMsg.style.display = 'none';
+            return; 
+        }
+
+        invitations.forEach(invitation => {
+            const familyMatch = invitation.familia.toLowerCase().includes(searchTerm);
+            const memberMatch = invitation.integrantes.some(member => 
+                member.toLowerCase().includes(searchTerm)
+            );
+
+            if (familyMatch || memberMatch) {
+                foundAny = true;
+                createCard(invitation, searchTerm);
+            }
+        });
+
+        if (!foundAny) {
+            noResultsMsg.style.display = 'block';
+        } else {
+            noResultsMsg.style.display = 'none';
+        }
+    });
+
+    function createCard(data, term) {
+        const card = document.createElement('div');
+        card.className = 'result-card visible';
+        
+        let membersHtml = '';
+        data.integrantes.forEach(member => {
+            if (member.toLowerCase().includes(term)) {
+                membersHtml += `<li class="highlight">${member}</li>`;
+            } else {
+                membersHtml += `<li>${member}</li>`;
+            }
+        });
+
+        card.innerHTML = `
+            <div class="family-name">${data.familia}</div>
+            <div class="table-name">MESA: ${data.mesa}</div>
+            <ul class="members-list">
+                ${membersHtml}
+            </ul>
+        `;
+
+        resultsContainer.appendChild(card);
+    }
+</script>
+
+</body>
+</html>
